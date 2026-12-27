@@ -1,0 +1,69 @@
+name: Daily AI Paper Digest Generator
+
+on:
+  schedule:
+    # UTC 07:00 - 20:00 arasi saatlik kontrol (TR saatiyle 10:00 - 23:00, 14 slot/gun).
+    # Script her gun 2-4 arasi degisken bir hedef secer ve ArXiv'den yeni makale ozetler.
+    - cron: "0 7-20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-paper-digest-main
+  cancel-in-progress: false
+
+jobs:
+  digest-and-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Fetch ArXiv paper and generate digest
+        id: gen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_MODELS: "gemini-2.5-flash,gemini-2.5-flash-lite"
+          DAILY_MIN_DIGESTS: "2"
+          DAILY_MAX_DIGESTS: "4"
+          WINDOW_END_HOUR_UTC: "20"
+          JITTER_MAX_SECONDS: "120"
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+        run: python scripts/generate_digest.py
+
+      - name: Run quality gate (pytest)
+        if: steps.gen.outputs.has_new_digest == 'true'
+        run: pytest -v tests/
+
+      - name: Commit and push to main
+        if: steps.gen.outputs.has_new_digest == 'true'
+        env:
+          COMMIT_NAME: ${{ secrets.COMMIT_NAME }}
+          COMMIT_EMAIL: ${{ secrets.COMMIT_EMAIL }}
+        run: |
+          AUTHOR_NAME="${COMMIT_NAME:-${{ github.actor }}}"
+          AUTHOR_EMAIL="${COMMIT_EMAIL:-${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com}"
+
+          git config user.name "$AUTHOR_NAME"
+          git config user.email "$AUTHOR_EMAIL"
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "Commit edilecek degisiklik yok."
+            exit 0
+          fi
+
+          git commit -m "docs(paper): digest arXiv:${{ steps.gen.outputs.arxiv_id }}"
+          git pull --rebase origin main
+          git push origin main

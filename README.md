@@ -1,0 +1,30 @@
+# AI Paper Digest (ArXiv → Türkçe Mühendislik Özeti)
+
+Her gün ücretsiz **ArXiv API** üzerinden `cs.AI`, `cs.CL` ve `cs.LG` kategorilerindeki en güncel yapay zeka / LLM makalelerini tarayan, daha önce özetlenmemiş yüksek etkili makaleleri seçip **Türkçe mühendislik ve üretim odaklı teknik özetlere** dönüştüren otonom arşiv.
+
+## Nasıl Çalışır?
+
+1. **GitHub Actions** TR saatiyle `10:00–23:00` arasında saatlik kontrol yapar; script her gün **2–4 arasında değişken bir hedef** seçerek özetleri gün içine doğal olarak yayar.
+2. `scripts/generate_digest.py`, **ArXiv Atom API**'den güncel AI/LLM makalelerini çeker, `archive.json` ile karşılaştırarak daha önce işlenmemiş ve yüksek etkili (LLM, Agent, RAG, Reasoning, Inference vb.) bir makale seçer.
+3. Gemini API üzerinden 5 bölümlü Türkçe mühendislik özeti üretir:
+   - Tek Paragrafta Özet (TL;DR)
+   - Çözülen Problem ve Temel Yenilik
+   - Teknik Yöntem ve Mimari
+   - Bulgular ve Kısıtlar
+   - Üretimde (Production) ve Mülakatta Ne İşe Yarar?
+4. Üretilen doküman otomatik kalite kapısından (`validate_digest_markdown`) ve `pytest` testlerinden geçer; `digests/YYYY-MM/` altına kaydedilip `README.md` güncellenir ve `main` dalına pushlanır.
+
+## Kurulum (GitHub Secrets)
+
+Repo ayarlarından **Settings → Secrets and variables → Actions** altına ekle:
+
+| Secret Adı | Zorunlu mu? | Açıklama |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Evet | Google AI Studio Gemini API anahtarı |
+| `COMMIT_EMAIL` | Önerilen | GitHub hesabına bağlı e-posta (contribution grafiğinde görünmesi için) |
+| `COMMIT_NAME` | Opsiyonel | Commit yazarı adı (varsayılan: GitHub kullanıcı adın) |
+
+## Özetlenen Makaleler
+
+<!-- DIGEST_LIST -->
+*İlk otomatik ArXiv makale özeti bekleniyor...*
