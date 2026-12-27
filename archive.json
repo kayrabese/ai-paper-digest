@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "arxiv_id": "2612.41332",
+    "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+    "published": "2026-12-24",
+    "digested_at": "2026-12-27",
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.CV"
+    ],
+    "abs_url": "https://arxiv.org/abs/2612.41332",
+    "file_path": "digests/2026-12/2026-12-27_2612.41332.md"
+  }
+]

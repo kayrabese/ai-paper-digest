@@ -27,4 +27,4 @@ Repo ayarlarından **Settings → Secrets and variables → Actions** altına ek
 ## Özetlenen Makaleler
 
 <!-- DIGEST_LIST -->
-*İlk otomatik ArXiv makale özeti bekleniyor...*
+- **[CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows](./digests/2026-12/2026-12-27_2612.41332.md)** (2026-12-27) `cs.CL` `cs.AI` — [ArXiv](https://arxiv.org/abs/2612.41332)
