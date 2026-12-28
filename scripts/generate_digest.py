@@ -1,3 +1,4 @@
+from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 import http.client
@@ -359,7 +360,23 @@ def build_final_markdown(paper: dict, body_md: str, digested_date: str) -> str:
     return header + cleaned_body.strip() + "\n"
 
 
-def update_root_readme(entry: dict) -> None:
+def build_stats_summary(archive: list[dict]) -> str:
+    """archive.json verisinden toplam makale ve kategori dagilimi ozeti uretir."""
+    total = len(archive)
+    if total == 0:
+        return "> **Arşiv İstatistikleri:** Henüz özetlenen makale yok."
+
+    cat_counts: Counter[str] = Counter()
+    for item in archive:
+        for cat in item.get("categories", [])[:2]:
+            cat_counts[cat] += 1
+
+    top_cats = ", ".join(f"`{cat}` ({cnt})" for cat, cnt in cat_counts.most_common(4))
+    suffix = f" · **Öne Çıkan Kategoriler:** {top_cats}" if top_cats else ""
+    return f"> **Arşiv İstatistikleri:** Toplam **{total}** makale özetlendi{suffix}"
+
+
+def update_root_readme(entry: dict, archive: list[dict] | None = None) -> None:
     if not ROOT_README_PATH.exists():
         return
 
@@ -372,15 +389,30 @@ def update_root_readme(entry: dict) -> None:
         f"({entry['digested_at']}) {cats} — [ArXiv]({entry['abs_url']})"
     )
 
-    if new_line in content:
-        return
+    if new_line not in content:
+        content = content.replace(f"{placeholder}\n", "")
+        content = content.replace(placeholder, "")
+        if marker in content:
+            content = content.replace(marker, f"{marker}\n{new_line}", 1)
+        else:
+            content = content.rstrip() + f"\n\n{new_line}\n"
 
-    content = content.replace(f"{placeholder}\n", "")
-    content = content.replace(placeholder, "")
-    if marker in content:
-        content = content.replace(marker, f"{marker}\n{new_line}", 1)
-    else:
-        content = content.rstrip() + f"\n\n{new_line}\n"
+    if archive is not None:
+        stats_line = build_stats_summary(archive)
+        stats_block = f"<!-- STATS_START -->\n{stats_line}\n<!-- STATS_END -->"
+        if "<!-- STATS_START -->" in content and "<!-- STATS_END -->" in content:
+            content = re.sub(
+                r"<!-- STATS_START -->.*?<!-- STATS_END -->",
+                stats_block,
+                content,
+                flags=re.DOTALL,
+            )
+        elif "## Özetlenen Makaleler" in content:
+            content = content.replace(
+                "## Özetlenen Makaleler",
+                f"## Özetlenen Makaleler\n\n{stats_block}",
+                1,
+            )
 
     ROOT_README_PATH.write_text(content, encoding="utf-8")
 
@@ -515,7 +547,7 @@ def main(now_utc: datetime | None = None) -> None:
     }
     archive.append(entry)
     ARCHIVE_PATH.write_text(json.dumps(archive, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    update_root_readme(entry)
+    update_root_readme(entry, archive)
 
     set_github_output("has_new_digest", "true")
     set_github_output("arxiv_id", paper["arxiv_id"])
