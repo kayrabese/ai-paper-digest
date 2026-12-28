@@ -26,5 +26,10 @@ Repo ayarlarından **Settings → Secrets and variables → Actions** altına ek
 
 ## Özetlenen Makaleler
 
+<!-- STATS_START -->
+> **Arşiv İstatistikleri:** Toplam **2** makale özetlendi · **Öne Çıkan Kategoriler:** `cs.AI` (2), `cs.CL` (1), `cs.LG` (1)
+<!-- STATS_END -->
+
 <!-- DIGEST_LIST -->
+- **[Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning](./digests/2026-12/2026-12-28_2612.41432.md)** (2026-12-28) `cs.LG` `cs.AI` — [ArXiv](https://arxiv.org/abs/2612.41432)
 - **[CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows](./digests/2026-12/2026-12-27_2612.41332.md)** (2026-12-27) `cs.CL` `cs.AI` — [ArXiv](https://arxiv.org/abs/2612.41332)

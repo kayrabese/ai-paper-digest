@@ -11,5 +11,18 @@
     ],
     "abs_url": "https://arxiv.org/abs/2612.41332",
     "file_path": "digests/2026-12/2026-12-27_2612.41332.md"
+  },
+  {
+    "arxiv_id": "2612.41432",
+    "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+    "published": "2026-12-24",
+    "digested_at": "2026-12-28",
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "abs_url": "https://arxiv.org/abs/2612.41432",
+    "file_path": "digests/2026-12/2026-12-28_2612.41432.md"
   }
 ]
