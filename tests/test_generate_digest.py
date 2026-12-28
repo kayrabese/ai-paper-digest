@@ -170,6 +170,31 @@ class TestAiPaperDigest(unittest.TestCase):
         self.assertIn("Hybrid RAG Agents", readme)
         self.assertIn("has_new_digest=true", gh_out.read_text(encoding="utf-8"))
 
+    def test_build_stats_summary_and_readme_update(self) -> None:
+        archive = [
+            {"arxiv_id": "1", "categories": ["cs.AI", "cs.CL"]},
+            {"arxiv_id": "2", "categories": ["cs.AI", "cs.LG"]},
+        ]
+        summary = gd.build_stats_summary(archive)
+        self.assertIn("Toplam **2** makale", summary)
+        self.assertIn("`cs.AI` (2)", summary)
+
+        (self.tmp_path / "README.md").write_text(
+            "# AI Paper Digest\n\n## Özetlenen Makaleler\n\n<!-- DIGEST_LIST -->\n",
+            encoding="utf-8",
+        )
+        entry = {
+            "title": "Test Paper",
+            "file_path": "digests/2026-12/test.md",
+            "digested_at": "2026-12-28",
+            "categories": ["cs.AI"],
+            "abs_url": "https://arxiv.org/abs/1",
+        }
+        gd.update_root_readme(entry, archive)
+        updated = (self.tmp_path / "README.md").read_text(encoding="utf-8")
+        self.assertIn("<!-- STATS_START -->", updated)
+        self.assertIn("Toplam **2** makale", updated)
+
     def test_quota_exhausted_exits_cleanly(self) -> None:
         gh_out = self.tmp_path / "github_output.txt"
         with (
