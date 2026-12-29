@@ -24,5 +24,16 @@
     ],
     "abs_url": "https://arxiv.org/abs/2612.41432",
     "file_path": "digests/2026-12/2026-12-28_2612.41432.md"
+  },
+  {
+    "arxiv_id": "2612.45291",
+    "title": "Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs",
+    "published": "2026-12-28",
+    "digested_at": "2026-12-29",
+    "categories": [
+      "cs.CL"
+    ],
+    "abs_url": "https://arxiv.org/abs/2612.45291",
+    "file_path": "digests/2026-12/2026-12-29_2612.45291.md"
   }
 ]
