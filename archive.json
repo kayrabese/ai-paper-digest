@@ -46,5 +46,18 @@
     ],
     "abs_url": "https://arxiv.org/abs/2612.47059",
     "file_path": "digests/2026-12/2026-12-30_2612.47059.md"
+  },
+  {
+    "arxiv_id": "2612.47136",
+    "title": "Grounding Video Understanding in 4D Motion Evidence",
+    "published": "2026-12-29",
+    "digested_at": "2026-12-30",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "abs_url": "https://arxiv.org/abs/2612.47136",
+    "file_path": "digests/2026-12/2026-12-30_2612.47136.md"
   }
 ]
