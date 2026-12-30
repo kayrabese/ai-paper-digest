@@ -35,5 +35,16 @@
     ],
     "abs_url": "https://arxiv.org/abs/2612.45291",
     "file_path": "digests/2026-12/2026-12-29_2612.45291.md"
+  },
+  {
+    "arxiv_id": "2612.47059",
+    "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+    "published": "2026-12-29",
+    "digested_at": "2026-12-30",
+    "categories": [
+      "cs.CL"
+    ],
+    "abs_url": "https://arxiv.org/abs/2612.47059",
+    "file_path": "digests/2026-12/2026-12-30_2612.47059.md"
   }
 ]

@@ -27,10 +27,11 @@ Repo ayarlarından **Settings → Secrets and variables → Actions** altına ek
 ## Özetlenen Makaleler
 
 <!-- STATS_START -->
-> **Arşiv İstatistikleri:** Toplam **3** makale özetlendi · **Öne Çıkan Kategoriler:** `cs.CL` (2), `cs.AI` (2), `cs.LG` (1)
+> **Arşiv İstatistikleri:** Toplam **4** makale özetlendi · **Öne Çıkan Kategoriler:** `cs.CL` (3), `cs.AI` (2), `cs.LG` (1)
 <!-- STATS_END -->
 
 <!-- DIGEST_LIST -->
+- **[Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding](./digests/2026-12/2026-12-30_2612.47059.md)** (2026-12-30) `cs.CL` — [ArXiv](https://arxiv.org/abs/2612.47059)
 - **[Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs](./digests/2026-12/2026-12-29_2612.45291.md)** (2026-12-29) `cs.CL` — [ArXiv](https://arxiv.org/abs/2612.45291)
 - **[Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning](./digests/2026-12/2026-12-28_2612.41432.md)** (2026-12-28) `cs.LG` `cs.AI` — [ArXiv](https://arxiv.org/abs/2612.41432)
 - **[CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows](./digests/2026-12/2026-12-27_2612.41332.md)** (2026-12-27) `cs.CL` `cs.AI` — [ArXiv](https://arxiv.org/abs/2612.41332)
