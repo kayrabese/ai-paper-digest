@@ -27,10 +27,11 @@ Repo ayarlarından **Settings → Secrets and variables → Actions** altına ek
 ## Özetlenen Makaleler
 
 <!-- STATS_START -->
-> **Arşiv İstatistikleri:** Toplam **6** makale özetlendi · **Öne Çıkan Kategoriler:** `cs.AI` (4), `cs.CL` (3), `cs.LG` (2), `cs.CV` (1)
+> **Arşiv İstatistikleri:** Toplam **7** makale özetlendi · **Öne Çıkan Kategoriler:** `cs.AI` (4), `cs.CL` (3), `cs.LG` (3), `cs.CV` (1)
 <!-- STATS_END -->
 
 <!-- DIGEST_LIST -->
+- **[In-context calibration enables universal motor decoding across individuals, tasks and species](./digests/2026-12/2026-12-31_2612.49156.md)** (2026-12-31) `q-bio.NC` `cs.LG` — [ArXiv](https://arxiv.org/abs/2612.49156)
 - **[Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation](./digests/2026-12/2026-12-31_2612.49083.md)** (2026-12-31) `cs.LG` `cs.AI` — [ArXiv](https://arxiv.org/abs/2612.49083)
 - **[Grounding Video Understanding in 4D Motion Evidence](./digests/2026-12/2026-12-30_2612.47136.md)** (2026-12-30) `cs.CV` `cs.AI` — [ArXiv](https://arxiv.org/abs/2612.47136)
 - **[Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding](./digests/2026-12/2026-12-30_2612.47059.md)** (2026-12-30) `cs.CL` — [ArXiv](https://arxiv.org/abs/2612.47059)
