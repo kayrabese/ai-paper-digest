@@ -59,5 +59,19 @@
     ],
     "abs_url": "https://arxiv.org/abs/2612.47136",
     "file_path": "digests/2026-12/2026-12-30_2612.47136.md"
+  },
+  {
+    "arxiv_id": "2612.49083",
+    "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
+    "published": "2026-12-30",
+    "digested_at": "2026-12-31",
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL",
+      "cs.MA"
+    ],
+    "abs_url": "https://arxiv.org/abs/2612.49083",
+    "file_path": "digests/2026-12/2026-12-31_2612.49083.md"
   }
 ]
