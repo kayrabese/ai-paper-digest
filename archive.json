@@ -85,5 +85,17 @@
     ],
     "abs_url": "https://arxiv.org/abs/2612.49156",
     "file_path": "digests/2026-12/2026-12-31_2612.49156.md"
+  },
+  {
+    "arxiv_id": "2612.51184",
+    "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+    "published": "2026-12-31",
+    "digested_at": "2027-01-01",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "abs_url": "https://arxiv.org/abs/2612.51184",
+    "file_path": "digests/2027-01/2027-01-01_2612.51184.md"
   }
 ]
