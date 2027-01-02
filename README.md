@@ -27,10 +27,11 @@ Repo ayarlarından **Settings → Secrets and variables → Actions** altına ek
 ## Özetlenen Makaleler
 
 <!-- STATS_START -->
-> **Arşiv İstatistikleri:** Toplam **8** makale özetlendi · **Öne Çıkan Kategoriler:** `cs.AI` (5), `cs.CL` (4), `cs.LG` (3), `cs.CV` (1)
+> **Arşiv İstatistikleri:** Toplam **9** makale özetlendi · **Öne Çıkan Kategoriler:** `cs.AI` (6), `cs.CL` (4), `cs.LG` (4), `cs.CV` (1)
 <!-- STATS_END -->
 
 <!-- DIGEST_LIST -->
+- **[Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning](./digests/2027-01/2027-01-02_2612.51130.md)** (2027-01-02) `cs.LG` `cs.AI` — [ArXiv](https://arxiv.org/abs/2612.51130)
 - **[Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior](./digests/2027-01/2027-01-01_2612.51184.md)** (2027-01-01) `cs.AI` `cs.CL` — [ArXiv](https://arxiv.org/abs/2612.51184)
 - **[In-context calibration enables universal motor decoding across individuals, tasks and species](./digests/2026-12/2026-12-31_2612.49156.md)** (2026-12-31) `q-bio.NC` `cs.LG` — [ArXiv](https://arxiv.org/abs/2612.49156)
 - **[Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation](./digests/2026-12/2026-12-31_2612.49083.md)** (2026-12-31) `cs.LG` `cs.AI` — [ArXiv](https://arxiv.org/abs/2612.49083)

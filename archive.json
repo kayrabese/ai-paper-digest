@@ -97,5 +97,17 @@
     ],
     "abs_url": "https://arxiv.org/abs/2612.51184",
     "file_path": "digests/2027-01/2027-01-01_2612.51184.md"
+  },
+  {
+    "arxiv_id": "2612.51130",
+    "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+    "published": "2026-12-31",
+    "digested_at": "2027-01-02",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "abs_url": "https://arxiv.org/abs/2612.51130",
+    "file_path": "digests/2027-01/2027-01-02_2612.51130.md"
   }
 ]
